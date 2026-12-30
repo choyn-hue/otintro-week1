@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="경운대학교 작업치료학과 조영남 교수의 개인 홈페이지. 교과목 소개와 주차별 강의자료를 확인할 수 있습니다." />
+<link rel="icon" href="data:," />
+<title>조영남 교수 · 경운대학교 작업치료학과</title>
+<style>
+  /* ============================================================
+     Design tokens (DESIGN-apple.md)
+     ============================================================ */
+  :root{
+    --primary:#0066cc;
+    --primary-focus:#0071e3;
+    --primary-on-dark:#2997ff;
+    --ink:#1d1d1f;
+    --body:#1d1d1f;
+    --body-on-dark:#ffffff;
+    --body-muted:#cccccc;
+    --ink-muted-80:#333333;
+    --ink-muted-48:#7a7a7a;
+    --divider-soft:#f0f0f0;
+    --hairline:#e0e0e0;
+    --canvas:#ffffff;
+    --parchment:#f5f5f7;
+    --pearl:#fafafc;
+    --tile-1:#272729;
+    --tile-2:#2a2a2c;
+    --tile-3:#252527;
+    --black:#000000;
+    --chip:rgba(210,210,215,.64);
+
+    --font:"SF Pro Display","SF Pro Text",system-ui,-apple-system,BlinkMacSystemFont,
+           "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+
+    --r-sm:8px; --r-md:11px; --r-lg:18px; --r-pill:9999px;
+    --sp-xxs:4px; --sp-xs:8px; --sp-sm:12px; --sp-md:17px;
+    --sp-lg:24px; --sp-xl:32px; --sp-xxl:48px; --sp-section:80px;
+    --content:1024px;
+    --nav-h:44px; --subnav-h:52px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  body{
+    margin:0;background:var(--canvas);color:var(--body);
+    font-family:var(--font);font-size:17px;font-weight:400;
+    line-height:1.47;letter-spacing:-.374px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  h1,h2,h3,p,ul,figure{margin:0}
+  ul{padding:0;list-style:none}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;color:inherit}
+  :focus-visible{outline:2px solid var(--primary-focus);outline-offset:2px;border-radius:var(--r-sm)}
+  section{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 8px)}
+  .wrap{max-width:var(--content);margin:0 auto;padding:0 var(--sp-lg)}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:11px 22px;border-radius:var(--r-pill);
+    font-size:17px;font-weight:400;line-height:1.24;letter-spacing:-.374px;
+    transition:transform .12s ease;
+  }
+  .btn:hover{text-decoration:none}
+  .btn:active{transform:scale(.95)}
+  .btn-primary{background:var(--primary);color:#fff;border:1px solid var(--primary)}
+  .btn-secondary{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+  .btn-on-parchment{background:var(--canvas)}
+  .btn-small{min-height:44px;padding:8px 18px;font-size:14px;letter-spacing:-.224px}
+  .text-link{font-size:17px}
+  .text-link .chev{font-size:15px}
+
+  /* ---------- Global nav (black, 44px) ---------- */
+  .global-nav{
+    position:sticky;top:0;z-index:60;height:var(--nav-h);
+    background:var(--black);color:var(--body-on-dark);
+  }
+  .global-nav .wrap{height:100%;display:flex;align-items:center;gap:var(--sp-xl)}
+  .nav-name{
+    color:#fff;font-size:14px;font-weight:600;letter-spacing:-.224px;
+    display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;
+  }
+  .nav-name:hover{text-decoration:none}
+  .nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .nav-links a{
+    color:#f5f5f7;font-size:12px;font-weight:400;line-height:1;letter-spacing:-.12px;
+    display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-sm);
+  }
+  .nav-links a:hover{color:#fff;text-decoration:none}
+  .hamburger{
+    display:none;margin-left:auto;width:44px;height:44px;border-radius:var(--r-sm);
+    align-items:center;justify-content:center;flex-direction:column;gap:6px;
+  }
+  .hamburger span{display:block;width:18px;height:1.5px;background:#f5f5f7;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+  .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .mobile-menu{
+    display:none;background:var(--black);color:#fff;
+    padding:var(--sp-xs) var(--sp-lg) var(--sp-lg);
+    position:sticky;top:var(--nav-h);z-index:59;
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu a{
+    display:flex;align-items:center;min-height:48px;color:#f5f5f7;
+    font-size:17px;border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a:hover{color:#fff;text-decoration:none}
+
+  /* ---------- Sub-nav (frosted parchment, 52px) ---------- */
+  .sub-nav{
+    position:sticky;top:var(--nav-h);z-index:50;height:var(--subnav-h);
+    background:rgba(245,245,247,.8);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.08);
+  }
+  .sub-nav .wrap{height:100%;display:flex;align-items:center;gap:var(--sp-lg)}
+  .sub-nav .category{font-size:21px;font-weight:600;line-height:1.19;letter-spacing:.231px;color:var(--ink);white-space:nowrap}
+  .sub-nav .category:hover{text-decoration:none}
+  .sub-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .sub-links a{
+    color:var(--ink);font-size:14px;letter-spacing:-.224px;
+    display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-sm);
+  }
+  .sub-links a:hover{color:var(--primary);text-decoration:none}
+  .sub-nav .btn{margin-left:var(--sp-sm)}
+
+  /* ---------- Tiles / sections ---------- */
+  .tile{padding:var(--sp-section) 0}
+  .tile-parchment{background:var(--parchment)}
+  .tile-dark{background:var(--tile-1);color:var(--body-on-dark)}
+  .tile-dark a{color:var(--primary-on-dark)}
+  .tile-dark .btn-primary{color:#fff}
+  .tile-dark .btn-primary:hover{color:#fff}
+  .section-head{max-width:760px;margin-bottom:var(--sp-xxl)}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .eyebrow{font-size:14px;font-weight:600;line-height:1.29;letter-spacing:-.224px;color:var(--primary);margin-bottom:var(--sp-sm)}
+  .tile-dark .eyebrow{color:var(--primary-on-dark)}
+  h2.display{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:0;color:var(--ink)}
+  .tile-dark h2.display{color:#fff}
+  .section-lead{font-size:21px;font-weight:400;line-height:1.38;letter-spacing:.231px;color:var(--ink-muted-80);margin-top:var(--sp-md)}
+  .tile-dark .section-lead{color:var(--body-muted)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:var(--sp-section) 0;text-align:center;background:var(--canvas)}
+  .hero .affiliation{font-size:17px;font-weight:600;line-height:1.24;color:var(--primary);margin-bottom:var(--sp-md)}
+  .hero h1{font-size:56px;font-weight:600;line-height:1.07;letter-spacing:-.28px;color:var(--ink);max-width:860px;margin:0 auto}
+  .hero .lead{font-size:28px;font-weight:400;line-height:1.14;letter-spacing:.196px;color:var(--ink-muted-80);max-width:720px;margin:var(--sp-lg) auto 0}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:var(--sp-sm);justify-content:center;margin-top:var(--sp-xl)}
+  .hero .meta{
+    display:flex;flex-wrap:wrap;gap:8px 0;justify-content:center;
+    margin-top:var(--sp-xxl);font-size:14px;color:var(--ink-muted-48);letter-spacing:-.224px;
+  }
+  .hero .meta span{display:inline-flex;align-items:center}
+  .hero .meta span + span::before{content:"";width:1px;height:12px;background:var(--hairline);margin:0 16px}
+  .hero-concepts{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+    max-width:920px;margin:var(--sp-xxl) auto 0;text-align:left;
+  }
+  .concept-card{
+    background:var(--canvas);border:1px solid var(--hairline);
+    border-radius:var(--r-lg);padding:var(--sp-lg);
+  }
+  .concept-card .k{font-size:14px;font-weight:600;color:var(--primary);letter-spacing:-.224px}
+  .concept-card h3{font-size:21px;font-weight:600;line-height:1.19;letter-spacing:.231px;color:var(--ink);margin-top:6px}
+  .concept-card p{font-size:14px;line-height:1.43;letter-spacing:-.224px;color:var(--ink-muted-80);margin-top:var(--sp-xs)}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-xxl);align-items:start}
+  .about-copy p{font-size:21px;line-height:1.47;letter-spacing:.231px;color:var(--ink-muted-80)}
+  .about-copy p + p{margin-top:var(--sp-md)}
+  .about-copy strong{color:var(--ink);font-weight:600}
+  .profile-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:var(--sp-lg)}
+  .profile-card .name{font-size:28px;font-weight:600;line-height:1.14;letter-spacing:.196px;color:var(--ink)}
+  .profile-card .role{font-size:17px;color:var(--ink-muted-80);margin-top:var(--sp-xxs)}
+  .profile-rows{margin-top:var(--sp-lg);border-top:1px solid var(--divider-soft)}
+  .profile-rows li{display:flex;gap:var(--sp-md);padding:14px 0;border-bottom:1px solid var(--divider-soft);font-size:17px}
+  .profile-rows li:last-child{border-bottom:0;padding-bottom:2px}
+  .profile-rows .label{flex:0 0 92px;font-weight:600;color:var(--ink)}
+  .profile-rows .value{color:var(--ink-muted-80)}
+  .profile-note{font-size:14px;color:var(--ink-muted-48);letter-spacing:-.224px;margin-top:var(--sp-md)}
+
+  /* ---------- Courses ---------- */
+  .course-grid{display:grid;grid-template-columns:1fr;gap:20px}
+  .course-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:var(--sp-xl)}
+  .course-top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-md)}
+  .course-top .titles{flex:1 1 320px}
+  .course-card .code{font-size:14px;font-weight:600;color:var(--primary);letter-spacing:-.224px}
+  .course-card h3{font-size:34px;font-weight:600;line-height:1.18;letter-spacing:-.374px;color:var(--ink);margin-top:6px}
+  .course-card .desc{font-size:17px;color:var(--ink-muted-80);margin-top:var(--sp-sm);max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:var(--sp-xs);margin-top:var(--sp-md)}
+  .chip{
+    display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;
+    border:1px solid var(--hairline);border-radius:var(--r-pill);
+    font-size:14px;letter-spacing:-.224px;color:var(--ink-muted-80);background:var(--pearl);
+  }
+  .course-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--sp-xxl);margin-top:var(--sp-xl);padding-top:var(--sp-lg);border-top:1px solid var(--divider-soft)}
+  .course-cols h4{font-size:17px;font-weight:600;line-height:1.24;color:var(--ink);margin:0 0 var(--sp-sm)}
+  .flow-rows li{display:flex;gap:var(--sp-md);padding:10px 0;border-bottom:1px solid var(--divider-soft);font-size:17px}
+  .flow-rows li:last-child{border-bottom:0}
+  .flow-rows .range{flex:0 0 76px;font-weight:600;color:var(--primary)}
+  .flow-rows .what{color:var(--ink-muted-80)}
+  .grade-row{padding:8px 0}
+  .grade-head{display:flex;justify-content:space-between;gap:var(--sp-md);font-size:17px;color:var(--ink-muted-80)}
+  .grade-head b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .grade-bar{height:6px;border-radius:var(--r-pill);background:var(--parchment);margin-top:6px;overflow:hidden}
+  .grade-bar i{display:block;height:100%;background:var(--primary);border-radius:var(--r-pill)}
+  .course-actions{display:flex;flex-wrap:wrap;gap:var(--sp-sm);margin-top:var(--sp-xl)}
+
+  /* ---------- Weeks (dark tile) ---------- */
+  .week-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-sm);margin-bottom:var(--sp-lg)}
+  .filter-chip{
+    min-height:44px;padding:10px 18px;border-radius:var(--r-pill);
+    border:1px solid rgba(255,255,255,.28);color:#fff;background:transparent;
+    font-size:14px;letter-spacing:-.224px;transition:transform .12s ease;
+  }
+  .filter-chip:active{transform:scale(.95)}
+  .filter-chip[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+  .week-count{margin-left:auto;font-size:14px;color:var(--body-muted);letter-spacing:-.224px}
+  .week-list{display:grid;gap:12px}
+  .week-item{background:var(--tile-2);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);overflow:hidden}
+  .week-item[hidden]{display:none}
+  .week-head{
+    width:100%;display:flex;align-items:center;gap:var(--sp-md);
+    min-height:64px;padding:16px var(--sp-lg);text-align:left;color:#fff;
+  }
+  .week-head:active{transform:none}
+  .week-no{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    background:rgba(210,210,215,.64);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;
+  }
+  .week-item.is-ready .week-no{background:var(--primary);color:#fff}
+  .week-head .titles{flex:1 1 auto;min-width:0}
+  .week-head .t{font-size:17px;font-weight:600;line-height:1.24;display:block}
+  .week-head .s{font-size:14px;color:var(--body-muted);letter-spacing:-.224px;display:block;margin-top:2px}
+  .week-state{
+    flex:0 0 auto;font-size:12px;letter-spacing:-.12px;color:var(--body-muted);
+    border:1px solid rgba(255,255,255,.28);border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .week-item.is-ready .week-state{color:#fff;border-color:var(--primary-on-dark)}
+  .week-chev{flex:0 0 auto;color:var(--body-muted);font-size:15px;transition:transform .2s ease}
+  .week-head[aria-expanded="true"] .week-chev{transform:rotate(180deg)}
+  .week-body{display:none;padding:0 var(--sp-lg) var(--sp-lg) calc(var(--sp-lg) + 44px + var(--sp-md))}
+  .week-body.open{display:block}
+  .week-body p{color:#e8e8ed;max-width:680px}
+  .week-body .goal{font-size:21px;font-weight:600;line-height:1.38;color:#fff}
+  .week-body .goal-label{font-size:14px;font-weight:600;color:var(--primary-on-dark);letter-spacing:-.224px;margin-bottom:6px}
+  .week-body .chips{margin-top:var(--sp-md)}
+  .week-body .chip{background:transparent;border-color:rgba(255,255,255,.28);color:#e8e8ed}
+  .week-body .actions{display:flex;flex-wrap:wrap;gap:var(--sp-sm);margin-top:var(--sp-lg)}
+  .week-body .pending{color:var(--body-muted);font-size:17px}
+  .week-empty{display:none;text-align:center;color:var(--body-muted);padding:var(--sp-xxl) 0;font-size:17px}
+  .week-empty.show{display:block}
+
+  /* ---------- Notice / Contact empty states ---------- */
+  .empty-card{
+    background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);
+    padding:var(--sp-xxl) var(--sp-lg);text-align:center;
+  }
+  .tile-parchment .empty-card{background:var(--canvas)}
+  .empty-card h3{font-size:21px;font-weight:600;line-height:1.19;letter-spacing:.231px;color:var(--ink)}
+  .empty-card p{font-size:17px;color:var(--ink-muted-80);margin-top:var(--sp-xs)}
+  .notice-list{display:grid;gap:12px}
+  .notice-item{
+    background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);
+    padding:var(--sp-lg);display:flex;gap:var(--sp-lg);align-items:baseline;
+  }
+  .notice-item time{flex:0 0 auto;font-size:14px;color:var(--ink-muted-48);letter-spacing:-.224px;font-variant-numeric:tabular-nums}
+  .notice-item .t{font-weight:600;color:var(--ink)}
+  .notice-item .d{color:var(--ink-muted-80)}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .contact-card{background:var(--parchment);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:var(--sp-lg)}
+  .contact-card .label{font-size:14px;font-weight:600;color:var(--primary);letter-spacing:-.224px}
+  .contact-card .value{font-size:21px;font-weight:600;line-height:1.3;color:var(--ink);margin-top:6px;overflow-wrap:anywhere}
+  .contact-card .value.pending{color:var(--ink-muted-48);font-weight:400;font-size:17px}
+  .contact-card .sub{font-size:14px;color:var(--ink-muted-80);letter-spacing:-.224px;margin-top:4px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--parchment);padding:64px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--sp-xxl)}
+  footer .f-name{font-size:21px;font-weight:600;letter-spacing:.231px;color:var(--ink)}
+  footer .f-affil{font-size:14px;color:var(--ink-muted-80);letter-spacing:-.224px;margin-top:6px}
+  footer h4{font-size:14px;font-weight:600;letter-spacing:-.224px;color:var(--ink);margin:0 0 var(--sp-sm)}
+  footer .f-links a{
+    display:flex;align-items:center;min-height:44px;
+    font-size:14px;color:var(--ink-muted-80);letter-spacing:-.224px;
+  }
+  footer .f-links a:hover{color:var(--primary);text-decoration:none}
+  .legal{
+    margin-top:var(--sp-xxl);padding-top:var(--sp-md);border-top:1px solid var(--hairline);
+    font-size:12px;line-height:1.5;letter-spacing:-.12px;color:var(--ink-muted-48);
+    display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1068px){
+    .hero h1{font-size:40px}
+    .hero .lead{font-size:24px}
+    .hero-concepts{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:833px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .sub-links{display:none}
+    .sub-nav .btn{margin-left:auto}
+    .about-grid{grid-template-columns:1fr;gap:var(--sp-xl)}
+    .course-cols{grid-template-columns:1fr;gap:var(--sp-xl)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:734px){
+    .tile,.hero{padding:64px 0}
+    h2.display{font-size:34px}
+    .section-head{margin-bottom:var(--sp-xl)}
+    .week-body{padding-left:var(--sp-lg)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .tile,.hero{padding:48px 0}
+    .hero h1{font-size:34px;line-height:1.12}
+    .hero .lead{font-size:21px;line-height:1.3}
+    .hero .cta-row .btn{flex:1 1 100%}
+    .hero-concepts{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .course-card{padding:var(--sp-lg)}
+    .course-card h3{font-size:28px}
+    .course-actions .btn{flex:1 1 100%}
+    .week-head{padding:14px var(--sp-md);gap:var(--sp-sm)}
+    .week-body{padding:0 var(--sp-md) var(--sp-lg)}
+    .week-state{display:none}
+    .week-count{margin-left:0;width:100%}
+    .notice-item{flex-direction:column;gap:4px}
+    .footer-grid{grid-template-columns:1fr;gap:var(--sp-xl)}
+    footer{padding-top:48px}
+  }
+  @media (max-width:419px){
+    .hero h1{font-size:28px}
+    h2.display{font-size:28px}
+    .sub-nav .category{font-size:17px}
+    .sub-nav .btn{padding:8px 14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Global nav ===== -->
+<header class="global-nav">
+  <div class="wrap">
+    <a class="nav-name" href="#top">조영남 교수</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#courses">교과목</a>
+      <a href="#weeks">주차별 강의자료</a>
+      <a href="#notice">공지</a>
+      <a href="#contact">연락처</a>
+    </nav>
+    <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+  <a href="#about">소개</a>
+  <a href="#courses">교과목</a>
+  <a href="#weeks">주차별 강의자료</a>
+  <a href="#notice">공지</a>
+  <a href="#contact">연락처</a>
+</nav>
+
+<!-- ===== Sub-nav ===== -->
+<div class="sub-nav">
+  <div class="wrap">
+    <a class="category" href="#courses">작업치료학개론</a>
+    <nav class="sub-links" aria-label="교과목 메뉴">
+      <a href="#courses">교과목 소개</a>
+      <a href="#weeks">주차별 강의자료</a>
+      <a href="#notice">공지</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#weeks">1주차 자료</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ===== Hero / 첫 화면 ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <p class="affiliation">경운대학교 작업치료학과</p>
+      <h1 id="heroTitle">작업치료의 정의에서,<br />일상의 참여까지.</h1>
+      <p class="lead">작업을 매개로 건강과 삶의 질을 높이는 학문, 작업치료를 함께 공부합니다.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#courses">교과목 보기</a>
+        <a class="btn btn-secondary" href="#weeks">주차별 강의자료 보기</a>
+      </div>
+      <div class="meta">
+        <span>조영남 PhD. OTR.</span>
+        <span>작업치료학개론</span>
+        <span>1학년 대상</span>
+      </div>
+
+      <div class="hero-concepts" aria-label="1주차 핵심 개념">
+        <article class="concept-card">
+          <p class="k">개념 01</p>
+          <h3>정의</h3>
+          <p>작업 참여를 통해 건강과 삶의 질을 높이도록 돕는 클라이언트 중심의 전문 분야</p>
+        </article>
+        <article class="concept-card">
+          <p class="k">개념 02</p>
+          <h3>철학</h3>
+          <p>인간 본성 · 지식 · 윤리, 세 가지 영역으로 설명되는 작업치료의 철학</p>
+        </article>
+        <article class="concept-card">
+          <p class="k">개념 03</p>
+          <h3>역사</h3>
+          <p>세계와 한국의 작업치료가 걸어온 길과 지역사회로의 확장</p>
+        </article>
+        <article class="concept-card">
+          <p class="k">개념 04</p>
+          <h3>실행체계</h3>
+          <p>영역(Domain)과 과정(Process)을 연결하는 공식 틀, OTPF</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 교수 소개 ===== -->
+  <section class="tile tile-parchment" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">교수 소개</p>
+        <h2 class="display" id="aboutTitle">조영남 교수</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p><strong>경운대학교 작업치료학과</strong>에서 작업치료학개론을 가르치고 있습니다.</p>
+          <p>작업치료학개론에서는 작업치료의 정의와 개념에서 출발해 철학과 역사, 실행체계(OTPF)를 거쳐 실무 영역과 전문가 역량까지, 15주 동안 개념에서 임상 관리로 확장해 나갑니다.</p>
+          <p>이 홈페이지에서는 교과목 소개와 주차별 강의자료를 확인할 수 있습니다.</p>
+        </div>
+        <aside class="profile-card" aria-label="교수 프로필">
+          <p class="name">조영남 <span lang="en">PhD. OTR.</span></p>
+          <p class="role">경운대학교 작업치료학과 교수 · 학과장</p>
+          <ul class="profile-rows">
+            <li><span class="label">소속</span><span class="value">경운대학교 작업치료학과</span></li>
+            <li><span class="label">담당 교과목</span><span class="value">작업치료학개론</span></li>
+            <li><span class="label">수업 대상</span><span class="value">작업치료학과 1학년</span></li>
+          </ul>
+          <p class="profile-note">학력 · 경력 · 연구 분야 정보는 준비 중입니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 교과목 소개 (데이터 배열로 렌더링) ===== -->
+  <section class="tile" id="courses" aria-labelledby="coursesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">교과목 소개</p>
+        <h2 class="display" id="coursesTitle">교과목</h2>
+        <p class="section-lead">한 학기 동안 무엇을, 어떻게 배우는지 소개합니다.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== 주차별 강의자료 (데이터 배열로 렌더링) ===== -->
+  <section class="tile tile-dark" id="weeks" aria-labelledby="weeksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">주차별 강의자료</p>
+        <h2 class="display" id="weeksTitle">작업치료학개론, 15주의 흐름</h2>
+        <p class="section-lead">주차를 눌러 강의 주제와 자료를 확인하세요. 자료가 준비된 주차는 바로 열 수 있습니다.</p>
+      </div>
+      <div class="week-tools" role="group" aria-label="주차 구간 필터">
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">전체 15주</button>
+        <button type="button" class="filter-chip" data-filter="1-3" aria-pressed="false">1~3장 개념과 실행틀</button>
+        <button type="button" class="filter-chip" data-filter="4-9" aria-pressed="false">4~9장 실무 영역</button>
+        <button type="button" class="filter-chip" data-filter="10-12" aria-pressed="false">10~12장 특수 재활</button>
+        <button type="button" class="filter-chip" data-filter="13-15" aria-pressed="false">13~15장 전문가 역량</button>
+        <span class="week-count" id="weekCount" aria-live="polite"></span>
+      </div>
+      <div class="week-list" id="weekList"></div>
+      <p class="week-empty" id="weekEmpty">이 구간에 표시할 주차가 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== 공지 (데이터 배열로 렌더링) ===== -->
+  <section class="tile tile-parchment" id="notice" aria-labelledby="noticeTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">공지</p>
+        <h2 class="display" id="noticeTitle">수업 공지</h2>
+      </div>
+      <div id="noticeArea"></div>
+    </div>
+  </section>
+
+  <!-- ===== 연락처 (데이터 객체로 렌더링) ===== -->
+  <section class="tile" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">연락처</p>
+        <h2 class="display" id="contactTitle">연락처</h2>
+        <p class="section-lead">전화, 이메일, 온라인 명함으로 연락하실 수 있습니다.</p>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="f-name">조영남 <span lang="en">PhD. OTR.</span></p>
+        <p class="f-affil">경운대학교 작업치료학과</p>
+      </div>
+      <nav aria-label="푸터 메뉴">
+        <h4>바로가기</h4>
+        <div class="f-links">
+          <a href="#about">교수 소개</a>
+          <a href="#courses">교과목 소개</a>
+          <a href="#weeks">주차별 강의자료</a>
+        </div>
+      </nav>
+      <nav aria-label="푸터 안내">
+        <h4>안내</h4>
+        <div class="f-links">
+          <a href="#notice">수업 공지</a>
+          <a href="#contact">연락처</a>
+          <a href="#top">맨 위로</a>
+        </div>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> 조영남 · 경운대학교 작업치료학과</span>
+      <span>강의자료는 수업 목적 외 사용을 금합니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   ✏️ 편집 지점 — 홈페이지 내용은 아래 데이터만 바꾸면 됩니다.
+   ================================================================ */
+
+/* 교과목: 객체를 추가하면 카드가 자동으로 늘어납니다. */
+var COURSES = [
+  {
+    code: "작업치료학과 1학년",
+    name: "작업치료학개론",
+    description: "작업치료의 정의와 개념을 이해하는 것에서 출발해, 철학과 역사, 실행체계(OTPF)를 거쳐 실무 영역과 전문가 역량까지 확장하는 입문 교과목입니다.",
+    chips: ["1학년 40명 대상", "15주 과정", "제1장 통합부터 시작"],
+    flow: [
+      { range: "1~3장",   what: "철학 · OTPF · 이론 — 개념과 실행틀" },
+      { range: "4~9장",   what: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+      { range: "10~12장", what: "특수 재활 — 보조공학 · 삼킴 · 인지" },
+      { range: "13~15장", what: "전문가 역량 — 문서화 · 법규 · 관리" }
+    ],
+    grading: [
+      { label: "중간", percent: 30 },
+      { label: "기말", percent: 30 },
+      { label: "조별 과제 · 발표", percent: 20 },
+      { label: "참여 · 출석", percent: 20 }
+    ]
+  }
+  /* 새 교과목은 여기에 같은 형식으로 추가하세요. */
+];
+
+/* 주차별 강의자료: 자료가 준비되면 해당 주차의 link에 주소를 넣고
+   status를 "ready"로 바꾸세요. title/goal/topics도 함께 채우면 됩니다. */
+var WEEKS = [
+  {
+    week: 1, range: "1-3", status: "ready",
+    title: "제1장 통합 — 작업치료의 정의, 철학과 역사, 실행체계",
+    subtitle: "작업치료의 정의 · 개념 이해하기",
+    goal: "작업치료의 정의, 개념을 이해하고 설명할 수 있다.",
+    topics: ["정의", "철학", "세계 및 한국 역사", "실행체계(OTPF) 연결"],
+    link: "https://choyn-hue.github.io/otintro-week1/",
+    linkLabel: "1주차 강의자료 열기"
+  },
+  {
+    week: 2, range: "1-3", status: "preview",
+    title: "제2장 작업치료 실행체계",
+    subtitle: "구성범주와 과정",
+    note: "다음 주 예고 — 제2장 작업치료 실행체계 (구성범주와 과정). 강의자료는 준비 중입니다."
+  },
+  { week: 3,  range: "1-3",   status: "pending", theme: "철학 · OTPF · 이론 — 개념과 실행틀" },
+  { week: 4,  range: "4-9",   status: "pending", theme: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+  { week: 5,  range: "4-9",   status: "pending", theme: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+  { week: 6,  range: "4-9",   status: "pending", theme: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+  { week: 7,  range: "4-9",   status: "pending", theme: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+  { week: 8,  range: "4-9",   status: "pending", theme: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+  { week: 9,  range: "4-9",   status: "pending", theme: "실무 영역 — 아동 · 신경 · 노인 · 정신" },
+  { week: 10, range: "10-12", status: "pending", theme: "특수 재활 — 보조공학 · 삼킴 · 인지" },
+  { week: 11, range: "10-12", status: "pending", theme: "특수 재활 — 보조공학 · 삼킴 · 인지" },
+  { week: 12, range: "10-12", status: "pending", theme: "특수 재활 — 보조공학 · 삼킴 · 인지" },
+  { week: 13, range: "13-15", status: "pending", theme: "전문가 역량 — 문서화 · 법규 · 관리" },
+  { week: 14, range: "13-15", status: "pending", theme: "전문가 역량 — 문서화 · 법규 · 관리" },
+  { week: 15, range: "13-15", status: "pending", theme: "전문가 역량 — 문서화 · 법규 · 관리" }
+];
+
+/* 공지: { date: "2026-03-02", title: "제목", body: "내용" } 형식으로 추가하세요.
+   비어 있으면 "공지 준비 중" 안내가 표시됩니다. */
+var NOTICES = [
+];
+
+/* 연락처: 아래 값을 바꾸면 연락처 카드에 그대로 표시됩니다.
+   출처: 온라인 명함 https://choyn-hue.github.io/digital-card/ */
+var CONTACT = {
+  name: "조영남",
+  nameEn: "Cho Young Nam",
+  title: "교수 · 학과장",
+  affiliation: "경운대학교 작업치료학과",
+  mobile: "010-3390-4030",
+  officePhone: "054-479-1393",
+  fax: "054-479-1391",
+  email: "choyn@ikw.ac.kr",
+  office: "8호관 514호",
+  deptLabel: "경운대학교 작업치료학과",
+  deptUrl: "https://www.ikw.ac.kr/ot/page/3064/2000.tc",
+  cardUrl: "https://choyn-hue.github.io/digital-card/"
+};
+
+/* ================================================================
+   아래부터는 렌더링 코드입니다. 내용 수정 시 건드릴 필요가 없습니다.
+   ================================================================ */
+(function(){
+  "use strict";
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  /* ---------- 교과목 카드 ---------- */
+  var courseGrid = document.getElementById("courseGrid");
+  courseGrid.innerHTML = COURSES.map(function(c){
+    var chips = (c.chips || []).map(function(t){
+      return '<li class="chip">' + esc(t) + "</li>";
+    }).join("");
+    var flow = (c.flow || []).map(function(f){
+      return '<li><span class="range">' + esc(f.range) + '</span><span class="what">' + esc(f.what) + "</span></li>";
+    }).join("");
+    var grading = (c.grading || []).map(function(g){
+      return '<div class="grade-row"><div class="grade-head"><span>' + esc(g.label) +
+        "</span><b>" + esc(g.percent) + '%</b></div><div class="grade-bar"><i style="width:' +
+        esc(g.percent) + '%"></i></div></div>';
+    }).join("");
+    return '' +
+    '<article class="course-card">' +
+      '<div class="course-top"><div class="titles">' +
+        '<p class="code">' + esc(c.code) + "</p>" +
+        "<h3>" + esc(c.name) + "</h3>" +
+        '<p class="desc">' + esc(c.description) + "</p>" +
+        (chips ? '<ul class="chips">' + chips + "</ul>" : "") +
+      "</div></div>" +
+      '<div class="course-cols">' +
+        "<div><h4>15주 흐름</h4><ul class=\"flow-rows\">" + flow + "</ul></div>" +
+        "<div><h4>평가 비율</h4>" + grading + "</div>" +
+      "</div>" +
+      '<div class="course-actions">' +
+        '<a class="btn btn-primary" href="#weeks">주차별 강의자료 보기</a>' +
+        '<a class="btn btn-secondary" href="https://choyn-hue.github.io/otintro-week1/" target="_blank" rel="noopener">1주차 자료 열기</a>' +
+      "</div>" +
+    "</article>";
+  }).join("");
+
+  /* ---------- 주차별 강의자료 ---------- */
+  var RANGE_LABEL = {
+    "1-3": "1~3장 · 개념과 실행틀",
+    "4-9": "4~9장 · 실무 영역",
+    "10-12": "10~12장 · 특수 재활",
+    "13-15": "13~15장 · 전문가 역량"
+  };
+  var STATE_LABEL = { ready: "자료 열기", preview: "다음 주 예고", pending: "자료 준비 중" };
+
+  var weekList = document.getElementById("weekList");
+  weekList.innerHTML = WEEKS.map(function(w){
+    var title = w.title ? (w.week + "주차 · " + w.title) : (w.week + "주차");
+    var subtitle = w.subtitle || w.theme || "";
+    var body = "";
+    if (w.status === "ready"){
+      body += '<p class="goal-label">학습목표</p><p class="goal">“' + esc(w.goal) + '”</p>';
+      if (w.topics && w.topics.length){
+        body += '<ul class="chips">' + w.topics.map(function(t){
+          return '<li class="chip">' + esc(t) + "</li>";
+        }).join("") + "</ul>";
+      }
+      if (w.link){
+        body += '<div class="actions"><a class="btn btn-primary" href="' + esc(w.link) +
+          '" target="_blank" rel="noopener">' + esc(w.linkLabel || "강의자료 열기") + "</a></div>";
+      }
+    } else if (w.status === "preview"){
+      body += '<p>' + esc(w.note || "강의자료는 준비 중입니다.") + "</p>";
+    } else {
+      body += '<p class="pending">' + esc(RANGE_LABEL[w.range] || "") +
+        " 구간입니다. 강의자료는 준비 중입니다.</p>";
+    }
+    return '' +
+    '<div class="week-item' + (w.status === "ready" ? " is-ready" : "") +
+      '" data-range="' + esc(w.range) + '">' +
+      '<button type="button" class="week-head" aria-expanded="false" aria-controls="weekBody' + w.week + '">' +
+        '<span class="week-no" aria-hidden="true">' + w.week + "</span>" +
+        '<span class="titles"><span class="t">' + esc(title) + "</span>" +
+        '<span class="s">' + esc(subtitle) + "</span></span>" +
+        '<span class="week-state">' + esc(STATE_LABEL[w.status] || "") + "</span>" +
+        '<span class="week-chev" aria-hidden="true">▾</span>' +
+      "</button>" +
+      '<div class="week-body" id="weekBody' + w.week + '">' + body + "</div>" +
+    "</div>";
+  }).join("");
+
+  /* 아코디언: 한 번에 하나만 펼침 */
+  var heads = Array.prototype.slice.call(weekList.querySelectorAll(".week-head"));
+  function setOpen(head, open){
+    head.setAttribute("aria-expanded", String(open));
+    document.getElementById(head.getAttribute("aria-controls")).classList.toggle("open", open);
+  }
+  heads.forEach(function(head){
+    head.addEventListener("click", function(){
+      var willOpen = head.getAttribute("aria-expanded") !== "true";
+      heads.forEach(function(h){ setOpen(h, false); });
+      if (willOpen) setOpen(head, true);
+    });
+  });
+  if (heads.length) setOpen(heads[0], true); /* 1주차 기본 펼침 */
+
+  /* 구간 필터 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip"));
+  var items = Array.prototype.slice.call(weekList.querySelectorAll(".week-item"));
+  var weekCount = document.getElementById("weekCount");
+  var weekEmpty = document.getElementById("weekEmpty");
+  function applyFilter(range){
+    var shown = 0;
+    items.forEach(function(item){
+      var match = range === "all" || item.getAttribute("data-range") === range;
+      item.hidden = !match;
+      if (match) shown++;
+    });
+    weekCount.textContent = shown + "개 주차 표시 중";
+    weekEmpty.classList.toggle("show", shown === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      applyFilter(chip.getAttribute("data-filter"));
+    });
+  });
+  applyFilter("all");
+
+  /* ---------- 공지 ---------- */
+  var noticeArea = document.getElementById("noticeArea");
+  if (NOTICES.length){
+    noticeArea.innerHTML = '<div class="notice-list">' + NOTICES.map(function(n){
+      return '<article class="notice-item"><time datetime="' + esc(n.date) + '">' + esc(n.date) +
+        '</time><div><p class="t">' + esc(n.title) + '</p>' +
+        (n.body ? '<p class="d">' + esc(n.body) + "</p>" : "") + "</div></article>";
+    }).join("") + "</div>";
+  } else {
+    noticeArea.innerHTML =
+      '<div class="empty-card"><h3>공지 준비 중</h3>' +
+      "<p>새로운 수업 공지가 등록되면 이곳에 표시됩니다.</p></div>";
+  }
+
+  /* ---------- 연락처 ---------- */
+  var contactGrid = document.getElementById("contactGrid");
+  function contactCard(label, value, href, sub, external){
+    var inner = href
+      ? '<a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + esc(value) + "</a>"
+      : esc(value);
+    return '<div class="contact-card"><p class="label">' + esc(label) +
+      '</p><p class="value">' + inner + "</p>" +
+      (sub ? '<p class="sub">' + esc(sub) + "</p>" : "") + "</div>";
+  }
+  function telHref(num){ return "tel:" + String(num).replace(/[^0-9+]/g, ""); }
+  contactGrid.innerHTML =
+    contactCard("이름 · 직함", CONTACT.name + " " + CONTACT.title, "", CONTACT.nameEn) +
+    contactCard("소속", CONTACT.affiliation, "") +
+    contactCard("연구실", CONTACT.office, "") +
+    contactCard("휴대폰", CONTACT.mobile, telHref(CONTACT.mobile)) +
+    contactCard("연구실 전화", CONTACT.officePhone, telHref(CONTACT.officePhone)) +
+    contactCard("연구실 팩스", CONTACT.fax, "") +
+    contactCard("이메일", CONTACT.email, "mailto:" + CONTACT.email) +
+    contactCard("학과 홈페이지", CONTACT.deptLabel, CONTACT.deptUrl, "", true) +
+    contactCard("온라인 명함", "온라인 명함 보기", CONTACT.cardUrl, "", true);
+
+  /* ---------- 모바일 메뉴 ---------- */
+  var hamburger = document.getElementById("hamburger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    hamburger.setAttribute("aria-expanded", String(open));
+    hamburger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    mobileMenu.classList.toggle("open", open);
+  }
+  hamburger.addEventListener("click", function(){
+    setMenu(hamburger.getAttribute("aria-expanded") !== "true");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") setMenu(false);
+  });
+
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
